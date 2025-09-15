@@ -9,8 +9,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import android.os.Bundle;
 import android.widget.TextView;
+import android.widget.Button;
 
 public class GameActivity extends AppCompatActivity {
+
+    private Button[] holes = new Button[9];
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,6 +23,25 @@ public class GameActivity extends AppCompatActivity {
         String playerName = getIntent().getStringExtra(PlayerActivity.EXTRA_PLAYER_NAME);
         TextView tvWelcome = findViewById(R.id.tvWelcome);
         if (playerName != null) tvWelcome.setText("Player: " + playerName);
+
+        // connect the 9 buttons
+        holes[0] = findViewById(R.id.btnHole0);
+        holes[1] = findViewById(R.id.btnHole1);
+        holes[2] = findViewById(R.id.btnHole2);
+        holes[3] = findViewById(R.id.btnHole3);
+        holes[4] = findViewById(R.id.btnHole4);
+        holes[5] = findViewById(R.id.btnHole5);
+        holes[6] = findViewById(R.id.btnHole6);
+        holes[7] = findViewById(R.id.btnHole7);
+        holes[8] = findViewById(R.id.btnHole8);
+
+        // temporary : set click listeners (testing purpose)
+        for (int i = 0; i < holes.length; i++){
+            int index = i;
+            holes[i].setOnClickListener(v -> {
+                holes[index].setText("Hit!");
+            });
+        }
 
         /*
         EdgeToEdge.enable(this);
