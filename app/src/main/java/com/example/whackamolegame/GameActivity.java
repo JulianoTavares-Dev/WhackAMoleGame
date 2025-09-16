@@ -10,10 +10,14 @@ import androidx.core.view.WindowInsetsCompat;
 import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Button;
+import android.widget.Toast;
+import android.content.Intent;
 
 public class GameActivity extends AppCompatActivity {
 
     private Button[] holes = new Button[9];
+    private TextView tvScore, tvTimer;
+    private GameLogic gameLogic;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,6 +27,9 @@ public class GameActivity extends AppCompatActivity {
         String playerName = getIntent().getStringExtra(PlayerActivity.EXTRA_PLAYER_NAME);
         TextView tvWelcome = findViewById(R.id.tvWelcome);
         if (playerName != null) tvWelcome.setText("Player: " + playerName);
+
+        tvScore = findViewById(R.id.tvScore);
+        tvTimer = findViewById(R.id.tvTimer);
 
         // connect the 9 buttons
         holes[0] = findViewById(R.id.btnHole0);
@@ -35,6 +42,11 @@ public class GameActivity extends AppCompatActivity {
         holes[7] = findViewById(R.id.btnHole7);
         holes[8] = findViewById(R.id.btnHole8);
 
+        gameLogic = new GameLogic(holes, tvScore, tvTimer, this::onGameEnd);
+        gameLogic.startGame();
+
+
+        /*
         // temporary : set click listeners (testing purpose)
         for (int i = 0; i < holes.length; i++){
             int index = i;
@@ -43,7 +55,7 @@ public class GameActivity extends AppCompatActivity {
             });
         }
 
-        /*
+
         EdgeToEdge.enable(this);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -52,5 +64,18 @@ public class GameActivity extends AppCompatActivity {
         });
 
          */
+    }
+
+    private void onGameEnd(){
+        String playerName = getIntent().getStringExtra(PlayerActivity.EXTRA_PLAYER_NAME);
+        int finalScore = gameLogic.getScore();
+
+        // Save to leaderboard
+        Leaderboard.addScore(new Player(playerName, finalScore));
+
+        // Go to leaderboard screen
+        Intent intent = new Intent(GameActivity.this, LeaderboardActivity.class);
+        startActivity(intent);
+        finish();
     }
 }

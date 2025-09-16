@@ -8,6 +8,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import android.os.Bundle;
+import android.widget.TextView;
 
 public class LeaderboardActivity extends AppCompatActivity {
 
@@ -16,13 +17,16 @@ public class LeaderboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_leaderboard);
 
-        /*
-        EdgeToEdge.enable(this);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-         */
+        TextView tvLeaderboardTitle = findViewById(R.id.tvLeaderboardTitle);
+
+        StringBuilder sb = new StringBuilder("Leaderboard:\n\n");
+        for (Player p : Leaderboard.getScores()){
+            sb.append(p.getName())
+                    .append(" - ")
+                    .append(p.getScore())
+                    .append("\n");
+        }
+
+        tvLeaderboardTitle.setText(sb.toString());
     }
 }
