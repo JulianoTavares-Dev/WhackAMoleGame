@@ -12,10 +12,11 @@ import android.widget.TextView;
 import android.widget.Button;
 import android.widget.Toast;
 import android.content.Intent;
+import android.widget.ImageView;
 
 public class GameActivity extends AppCompatActivity {
 
-    private Mole[] moles = new Mole[9];
+    private ImageView[] moleImages = new ImageView[9];
     private TextView tvScore, tvTimer;
     private GameLogic gameLogic;
 
@@ -24,46 +25,32 @@ public class GameActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_game);
 
-        String playerName = getIntent().getStringExtra(PlayerActivity.EXTRA_PLAYER_NAME);
-        TextView tvWelcome = findViewById(R.id.tvWelcome);
-        if (playerName != null) tvWelcome.setText("Player: " + playerName);
-
         tvScore = findViewById(R.id.tvScore);
         tvTimer = findViewById(R.id.tvTimer);
 
         // connect the 9 buttons
-        moles[0] = new Mole((Button) findViewById(R.id.btnHole0));
-        moles[1] = new Mole((Button) findViewById(R.id.btnHole1));
-        moles[2] = new Mole((Button) findViewById(R.id.btnHole2));
-        moles[3] = new Mole((Button) findViewById(R.id.btnHole3));
-        moles[4] = new Mole((Button) findViewById(R.id.btnHole4));
-        moles[5] = new Mole((Button) findViewById(R.id.btnHole5));
-        moles[6] = new Mole((Button) findViewById(R.id.btnHole6));
-        moles[7] = new Mole((Button) findViewById(R.id.btnHole7));
-        moles[8] = new Mole((Button) findViewById(R.id.btnHole8));
+        moleImages[0] = findViewById(R.id.imgMole0);
+        moleImages[1] = findViewById(R.id.imgMole1);
+        moleImages[2] = findViewById(R.id.imgMole2);
+        moleImages[3] = findViewById(R.id.imgMole3);
+        moleImages[4] = findViewById(R.id.imgMole4);
+        moleImages[5] = findViewById(R.id.imgMole5);
+        moleImages[6] = findViewById(R.id.imgMole6);
+        moleImages[7] = findViewById(R.id.imgMole7);
+        moleImages[8] = findViewById(R.id.imgMole8);
 
-        gameLogic = new GameLogic(moles, tvScore, tvTimer, this::onGameEnd);
-        gameLogic.startGame();
+        gameLogic = new GameLogic(moleImages, tvScore, tvTimer, this::onGameEnd);
 
-
-        /*
-        // temporary : set click listeners (testing purpose)
-        for (int i = 0; i < holes.length; i++){
+        // Set Click Listeners for each imageview
+        for (int i = 0; i < moleImages.length; i++){
             int index = i;
-            holes[i].setOnClickListener(v -> {
-                holes[index].setText("Hit!");
+            moleImages[i].setOnClickListener(v -> {
+                // Handle mole whack
+                gameLogic.onMoleWhacked(index);
             });
         }
 
-
-        EdgeToEdge.enable(this);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
-         */
+        gameLogic.startGame();
     }
 
     private void onGameEnd(){

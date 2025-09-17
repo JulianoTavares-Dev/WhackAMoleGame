@@ -24,7 +24,7 @@ public class LeaderboardActivity extends AppCompatActivity {
         //Find ListView from XML Layout
         ListView listView = findViewById(R.id.leaderboard_listview);
 
-        //Get the laderboard data
+        //Get the leaderboard data
         List<Player> playerList = Leaderboard.getScores(this);
         ArrayList<Player> players = new ArrayList<>(playerList);
 
