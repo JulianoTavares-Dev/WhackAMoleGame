@@ -15,7 +15,7 @@ import android.content.Intent;
 
 public class GameActivity extends AppCompatActivity {
 
-    private Button[] holes = new Button[9];
+    private Mole[] moles = new Mole[9];
     private TextView tvScore, tvTimer;
     private GameLogic gameLogic;
 
@@ -32,17 +32,17 @@ public class GameActivity extends AppCompatActivity {
         tvTimer = findViewById(R.id.tvTimer);
 
         // connect the 9 buttons
-        holes[0] = findViewById(R.id.btnHole0);
-        holes[1] = findViewById(R.id.btnHole1);
-        holes[2] = findViewById(R.id.btnHole2);
-        holes[3] = findViewById(R.id.btnHole3);
-        holes[4] = findViewById(R.id.btnHole4);
-        holes[5] = findViewById(R.id.btnHole5);
-        holes[6] = findViewById(R.id.btnHole6);
-        holes[7] = findViewById(R.id.btnHole7);
-        holes[8] = findViewById(R.id.btnHole8);
+        moles[0] = new Mole((Button) findViewById(R.id.btnHole0));
+        moles[1] = new Mole((Button) findViewById(R.id.btnHole1));
+        moles[2] = new Mole((Button) findViewById(R.id.btnHole2));
+        moles[3] = new Mole((Button) findViewById(R.id.btnHole3));
+        moles[4] = new Mole((Button) findViewById(R.id.btnHole4));
+        moles[5] = new Mole((Button) findViewById(R.id.btnHole5));
+        moles[6] = new Mole((Button) findViewById(R.id.btnHole6));
+        moles[7] = new Mole((Button) findViewById(R.id.btnHole7));
+        moles[8] = new Mole((Button) findViewById(R.id.btnHole8));
 
-        gameLogic = new GameLogic(holes, tvScore, tvTimer, this::onGameEnd);
+        gameLogic = new GameLogic(moles, tvScore, tvTimer, this::onGameEnd);
         gameLogic.startGame();
 
 
@@ -71,7 +71,7 @@ public class GameActivity extends AppCompatActivity {
         int finalScore = gameLogic.getScore();
 
         // Save to leaderboard
-        Leaderboard.addScore(new Player(playerName, finalScore));
+        Leaderboard.addScore(this, new Player(playerName, finalScore));
 
         // Go to leaderboard screen
         Intent intent = new Intent(GameActivity.this, LeaderboardActivity.class);

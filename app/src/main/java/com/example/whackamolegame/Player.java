@@ -1,8 +1,8 @@
 package com.example.whackamolegame;
 
 public class Player {
-    private String name;
-    private int score;
+    public String name;
+    public int score;
 
     public Player(String name, int score){
         this.name = name;

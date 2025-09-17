@@ -6,26 +6,25 @@ import android.widget.TextView;
 import java.util.Random;
 
 public class GameLogic {
-    private final Button[] holes;
+    private final Mole[] moles;
     private final TextView tvScore, tvTimer;
     private int score = 0;
     private int currentMoleIndex = -1;
     private final Random random = new Random();
     private final CountDownTimer timer;
 
-    public GameLogic(Button[] holes, TextView tvScore, TextView tvTimer, Runnable onGameEnd){
-        this.holes = holes;
+    public GameLogic(Mole[] moles, TextView tvScore, TextView tvTimer, Runnable onGameEnd){
+        this.moles = moles;
         this.tvScore = tvScore;
         this.tvTimer = tvTimer;
 
-        // setup click listeners
-        for (int i = 0 ; i < holes.length; i++){
+        // setup listeners
+        for (int i = 0 ; i < moles.length; i++){
             int index = i;
-            holes[i].setOnClickListener(v -> {
-                if(index == currentMoleIndex){
+            moles[i].getButton().setOnClickListener(v -> {
+                if(moles[index].whack()){
                     score++;
                     tvScore.setText("Score: " + score);
-                    holes[index].setText("Holes");
                     currentMoleIndex = -1;
                 }
             });
@@ -56,11 +55,11 @@ public class GameLogic {
     private void spawnMole() {
         // clear old mole
         if (currentMoleIndex != -1) {
-            holes[currentMoleIndex].setText("Hole");
+            moles[currentMoleIndex].hide();
         }
         // pick random hole
-        currentMoleIndex = random.nextInt(holes.length);
-        holes[currentMoleIndex].setText("Mole!");
+        currentMoleIndex = random.nextInt(moles.length);
+        moles[currentMoleIndex].appear();
     }
 
     public int getScore() {

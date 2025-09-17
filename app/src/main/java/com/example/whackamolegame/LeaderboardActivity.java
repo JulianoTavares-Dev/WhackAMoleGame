@@ -9,6 +9,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import android.os.Bundle;
 import android.widget.TextView;
+import android.widget.ListView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class LeaderboardActivity extends AppCompatActivity {
 
@@ -17,16 +21,18 @@ public class LeaderboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_leaderboard);
 
-        TextView tvLeaderboardTitle = findViewById(R.id.tvLeaderboardTitle);
+        //Find ListView from XML Layout
+        ListView listView = findViewById(R.id.leaderboard_listview);
 
-        StringBuilder sb = new StringBuilder("Leaderboard:\n\n");
-        for (Player p : Leaderboard.getScores()){
-            sb.append(p.getName())
-                    .append(" - ")
-                    .append(p.getScore())
-                    .append("\n");
-        }
+        //Get the laderboard data
+        List<Player> playerList = Leaderboard.getScores(this);
+        ArrayList<Player> players = new ArrayList<>(playerList);
 
-        tvLeaderboardTitle.setText(sb.toString());
+        //Create adapter
+        LeaderboardAdapter adapter = new LeaderboardAdapter(this, players);
+
+        //Connect the adapter to the listview
+        listView.setAdapter(adapter);
+
     }
 }
