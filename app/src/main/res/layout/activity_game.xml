@@ -1,50 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
-    tools:context=".GameActivity">
+    android:padding="16dp">
 
     <ImageView
-        android:id="@+id/gameScreenImg"
+        android:id="@+id/imgBanner"
         android:layout_width="match_parent"
-        android:layout_height="150dp"
-        android:scaleType="centerInside"
-        android:src="@drawable/img_wakamole_text" />
+        android:layout_height="100dp"
+        android:src="@drawable/img_wackamole_banner"
+        android:contentDescription="@string/banner" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
-        android:layout_marginBottom="20dp">
+        android:padding="8dp">
 
         <TextView
-            android:id="@+id/tvTimer"
-            android:layout_width="0dp"
+            android:id="@+id/txtTimer"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:text="Time: 30"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:gravity="start"
-            android:textColor="#000000"/>
+            android:textSize="18sp"
+            android:layout_marginEnd="32dp" />
 
         <TextView
-            android:id="@+id/tvScore"
-            android:layout_width="0dp"
+            android:id="@+id/txtScore"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:text="Score: 0"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:gravity="end"
-            android:textColor="@color/black"/>
-
+            android:textSize="18sp" />
     </LinearLayout>
 
     <GridLayout
@@ -52,14 +41,10 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:columnCount="3"
         android:rowCount="3"
-        android:alignmentMode="alignMargins"
-        android:columnOrderPreserved="false"
-        android:rowOrderPreserved="false"
-        android:useDefaultMargins="true">
+        android:columnCount="3"
+        android:layout_marginTop="16dp">
 
-        <!-- 9 holes (button for now)-->
         <ImageView
             android:id="@+id/imgMole0"
             android:layout_width="0dp"
@@ -69,8 +54,8 @@
             android:layout_rowWeight="1"
             android:layout_columnWeight="1"
             android:scaleType="fitCenter"
-            android:src="@drawable/img_without_mole"
-            android:contentDescription="Mole hole" />
+            app:srcCompat="@drawable/img_without_mole"
+            android:contentDescription="@string/mole_hole" />
 
         <ImageView
             android:id="@+id/imgMole1"
@@ -81,8 +66,8 @@
             android:layout_rowWeight="1"
             android:layout_columnWeight="1"
             android:scaleType="fitCenter"
-            android:src="@drawable/img_without_mole"
-            android:contentDescription="Mole hole" />
+            app:srcCompat="@drawable/img_without_mole"
+            android:contentDescription="@string/mole_hole" />
 
         <ImageView
             android:id="@+id/imgMole2"
@@ -93,8 +78,8 @@
             android:layout_rowWeight="1"
             android:layout_columnWeight="1"
             android:scaleType="fitCenter"
-            android:src="@drawable/img_without_mole"
-            android:contentDescription="Mole hole" />
+            app:srcCompat="@drawable/img_without_mole"
+            android:contentDescription="@string/mole_hole" />
 
         <ImageView
             android:id="@+id/imgMole3"
@@ -105,8 +90,8 @@
             android:layout_rowWeight="1"
             android:layout_columnWeight="1"
             android:scaleType="fitCenter"
-            android:src="@drawable/img_without_mole"
-            android:contentDescription="Mole hole" />
+            app:srcCompat="@drawable/img_without_mole"
+            android:contentDescription="@string/mole_hole" />
 
         <ImageView
             android:id="@+id/imgMole4"
@@ -117,8 +102,8 @@
             android:layout_rowWeight="1"
             android:layout_columnWeight="1"
             android:scaleType="fitCenter"
-            android:src="@drawable/img_without_mole"
-            android:contentDescription="Mole hole" />
+            app:srcCompat="@drawable/img_without_mole"
+            android:contentDescription="@string/mole_hole" />
 
         <ImageView
             android:id="@+id/imgMole5"
@@ -129,8 +114,8 @@
             android:layout_rowWeight="1"
             android:layout_columnWeight="1"
             android:scaleType="fitCenter"
-            android:src="@drawable/img_without_mole"
-            android:contentDescription="Mole hole" />
+            app:srcCompat="@drawable/img_without_mole"
+            android:contentDescription="@string/mole_hole" />
 
         <ImageView
             android:id="@+id/imgMole6"
@@ -141,8 +126,8 @@
             android:layout_rowWeight="1"
             android:layout_columnWeight="1"
             android:scaleType="fitCenter"
-            android:src="@drawable/img_without_mole"
-            android:contentDescription="Mole hole" />
+            app:srcCompat="@drawable/img_without_mole"
+            android:contentDescription="@string/mole_hole" />
 
         <ImageView
             android:id="@+id/imgMole7"
@@ -153,8 +138,8 @@
             android:layout_rowWeight="1"
             android:layout_columnWeight="1"
             android:scaleType="fitCenter"
-            android:src="@drawable/img_without_mole"
-            android:contentDescription="Mole hole" />
+            app:srcCompat="@drawable/img_without_mole"
+            android:contentDescription="@string/mole_hole" />
 
         <ImageView
             android:id="@+id/imgMole8"
@@ -165,10 +150,9 @@
             android:layout_rowWeight="1"
             android:layout_columnWeight="1"
             android:scaleType="fitCenter"
-            android:src="@drawable/img_without_mole"
-            android:contentDescription="Mole hole" />
+            app:srcCompat="@drawable/img_without_mole"
+            android:contentDescription="@string/mole_hole" />
 
     </GridLayout>
-
 
 </LinearLayout>

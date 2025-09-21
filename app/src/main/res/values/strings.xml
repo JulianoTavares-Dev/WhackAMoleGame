@@ -1,3 +1,31 @@
 <resources>
+    <!-- App name -->
     <string name="app_name">WhackAMoleGame</string>
+
+    <!-- Common -->
+    <string name="banner">Game Banner</string>
+    <string name="mole_hole">Mole hole</string>
+
+    <!-- GameActivity -->
+    <string name="time_label">Time: %1$d</string>
+    <string name="score_label">Score: %1$d</string>
+
+    <!-- MainActivity -->
+    <string name="play_game">Play Game</string>
+    <string name="leaderboard">Leaderboard</string>
+
+    <!-- PlayerActivity -->
+    <string name="your_score">Your Score: %1$d</string>
+    <string name="enter_name">Enter your name</string>
+    <string name="submit_score">Submit Score</string>
+    <string name="red_avatar">Red Avatar</string>
+    <string name="green_avatar">Green Avatar</string>
+    <string name="blue_avatar">Blue Avatar</string>
+
+    <!-- LeaderboardActivity -->
+    <string name="leaderboard_title">Leaderboard</string>
+
+    <!-- Row Score -->
+    <string name="player_avatar">Player Avatar</string>
+    <string name="player_info_format">%1$s - %2$d</string>
 </resources>

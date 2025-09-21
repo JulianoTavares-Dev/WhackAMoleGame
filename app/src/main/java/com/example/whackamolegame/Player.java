@@ -1,14 +1,28 @@
 package com.example.whackamolegame;
 
-public class Player {
-    public String name;
-    public int score;
+import android.graphics.drawable.Drawable;
 
-    public Player(String name, int score){
-        this.name = name;
-        this.score = score;
+public class Player {
+    // Fields from UML
+    private String playerName;
+    private Drawable playerAvatar;
+    private int playerScore;
+
+    // Constructor from UML
+    public Player(String name, Drawable avatar, int score) {
+        this.playerName = name;
+        this.playerAvatar = avatar;
+        this.playerScore = score;
     }
 
-    public String getName() { return name; }
-    public int getScore() { return score; }
+    // Getters from UML
+    public String getPlayerName() {
+        return playerName;
+    }
+    public Drawable getPlayerAvatar() {
+        return playerAvatar;
+    }
+    public int getPlayerScore() {
+        return playerScore;
+    }
 }

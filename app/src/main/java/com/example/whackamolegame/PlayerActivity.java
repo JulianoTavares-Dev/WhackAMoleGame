@@ -1,52 +1,94 @@
 package com.example.whackamolegame;
 
-import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.widget.Button;
+import android.view.View;
 import android.widget.EditText;
+import android.widget.RadioGroup;
+import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 public class PlayerActivity extends AppCompatActivity {
 
-    public static final String EXTRA_PLAYER_NAME = "PLAYER_NAME";
-    private EditText etPlayerName;
-    private Button btnPlay;
+    // Variables as in UML
+    private TextView tv_playerScore;
+    private EditText et_playerName;
+    private RadioGroup rg_avatar;
+    private int finalScore; // This will be set from the Intent
+
+    public static final String EXTRA_PLAYER_NAME = "player_name";
+    public static final String EXTRA_AVATAR_RES_ID = "player_avatar_res_id";
+    // Constant to receive the score from GameActivity
+    public static final String EXTRA_FINAL_SCORE = "final_score";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_player);
 
-        etPlayerName = findViewById(R.id.etPlayerName);
-        btnPlay = findViewById(R.id.btnPlay);
+        tv_playerScore = findViewById(R.id.txtFinalScore);
+        et_playerName = findViewById(R.id.edtPlayerName);
+        rg_avatar = findViewById(R.id.radioGroupAvatars);
 
-        btnPlay.setOnClickListener(v -> {
-            String name = etPlayerName.getText().toString().trim();
-            if(name.isEmpty()){
-                Toast.makeText(this, "Please enter your name" , Toast.LENGTH_SHORT).show();
-                return;
-            }
-            Intent i = new Intent(PlayerActivity.this, GameActivity.class);
-            i.putExtra(EXTRA_PLAYER_NAME, name);
-            startActivity(i);
-        });
+        // GET THE SCORE FROM THE INTENT FROM GAMEACTIVITY
+        Intent intent = getIntent();
+        if (intent != null && intent.hasExtra("final_score")) {
+            finalScore = intent.getIntExtra("final_score", 0);
+            tv_playerScore.setText("Final Score: " + finalScore);
+        }
 
-        /*
+        // Display the actual final score
+        tv_playerScore.setText("Score: " + finalScore);
 
-        EdgeToEdge.enable(this);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        // Set up the submit button listener
+        findViewById(R.id.btnSubmitScore).setOnClickListener(this::onClickSubmit);
+    }
 
-         */
+    public void onClickSubmit(View view) {
+        String playerName = et_playerName.getText().toString().trim();
+
+        if (playerName.isEmpty()) {
+            Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        int selectedId = rg_avatar.getCheckedRadioButtonId();
+        int selectedAvatarId = getAvatarResourceFromRadioButtonId(selectedId);
+        Drawable playerAvatar = ContextCompat.getDrawable(this, selectedAvatarId);
+
+        // 1. CREATE THE PLAYER OBJECT with the score received from GameActivity
+        Player newPlayer = new Player(playerName, playerAvatar, finalScore);
+
+        // 2. UPDATE THE LEADERBOARD
+        Leaderboard leaderboard = Leaderboard.getInstance();
+        leaderboard.updateLeaderboard(newPlayer);
+
+        // 3. NAVIGATE TO THE LEADERBOARD ACTIVITY
+        Intent intent = new Intent(this, LeaderboardActivity.class);
+        startActivity(intent);
+        finish();
+    }
+
+    private int getAvatarResourceFromRadioButtonId(int radioButtonId) {
+        // Use the parameter 'radioButtonId', not rg_avatar.getCheckedRadioButtonId()
+        if (radioButtonId == R.id.radioGrey) { // Replace with your actual RadioButton IDs
+            return R.drawable.img_grey_mole;
+        } else if (radioButtonId == R.id.radioBlue) {
+            return R.drawable.img_blue_mole;
+        } else if (radioButtonId == R.id.radioOrange) {
+            return R.drawable.img_orange_mole;
+        } else if (radioButtonId == R.id.radioGreen) {
+            return R.drawable.img_green_mole;
+        } else if (radioButtonId == R.id.radioPurple) {
+            return R.drawable.img_purple_mole;
+        } else if (radioButtonId == R.id.radioPink) {
+            return R.drawable.img_pink_mole;
+        }
+        // Default avatar if mapping fails
+        return R.drawable.img_grey_mole;
     }
 }

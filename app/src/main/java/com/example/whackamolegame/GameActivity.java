@@ -1,68 +1,99 @@
 package com.example.whackamolegame;
 
-import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-import android.os.Bundle;
-import android.widget.TextView;
-import android.widget.Button;
-import android.widget.Toast;
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
 import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class GameActivity extends AppCompatActivity {
 
-    private ImageView[] moleImages = new ImageView[9];
-    private TextView tvScore, tvTimer;
     private GameLogic gameLogic;
+    private ImageView[] moles = new ImageView[9];
+    private TextView scoreTextView, timerTextView; // Renamed for clarity (optional)
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_game);
 
-        tvScore = findViewById(R.id.tvScore);
-        tvTimer = findViewById(R.id.tvTimer);
+        // !!! CRITICAL FIX: Corrected the findViewById IDs !!!
+        scoreTextView = findViewById(R.id.txtScore); // Finds the SCORE display
+        timerTextView = findViewById(R.id.txtTimer); // Finds the TIMER display
 
-        // connect the 9 buttons
-        moleImages[0] = findViewById(R.id.imgMole0);
-        moleImages[1] = findViewById(R.id.imgMole1);
-        moleImages[2] = findViewById(R.id.imgMole2);
-        moleImages[3] = findViewById(R.id.imgMole3);
-        moleImages[4] = findViewById(R.id.imgMole4);
-        moleImages[5] = findViewById(R.id.imgMole5);
-        moleImages[6] = findViewById(R.id.imgMole6);
-        moleImages[7] = findViewById(R.id.imgMole7);
-        moleImages[8] = findViewById(R.id.imgMole8);
+        // Connect the 9 ImageViews
+        moles[0] = findViewById(R.id.imgMole0);
+        moles[1] = findViewById(R.id.imgMole1);
+        moles[2] = findViewById(R.id.imgMole2);
+        moles[3] = findViewById(R.id.imgMole3);
+        moles[4] = findViewById(R.id.imgMole4);
+        moles[5] = findViewById(R.id.imgMole5);
+        moles[6] = findViewById(R.id.imgMole6);
+        moles[7] = findViewById(R.id.imgMole7);
+        moles[8] = findViewById(R.id.imgMole8);
 
-        gameLogic = new GameLogic(moleImages, tvScore, tvTimer, this::onGameEnd);
+        ArrayList<ImageView> moleViewsList = new ArrayList<>(Arrays.asList(moles));
 
-        // Set Click Listeners for each imageview
-        for (int i = 0; i < moleImages.length; i++){
-            int index = i;
-            moleImages[i].setOnClickListener(v -> {
-                // Handle mole whack
-                gameLogic.onMoleWhacked(index);
-            });
+        // Initialize GameLogic with the correct TextViews
+        gameLogic = new GameLogic(this, moleViewsList, scoreTextView, timerTextView);
+
+        // Set Click Listeners for each ImageView
+        for (int i = 0; i < moles.length; i++) {
+            final int index = i;
+            moles[i].setOnClickListener(v -> gameLogic.onMoleWhacked(index));
         }
 
+        // Start the game
         gameLogic.startGame();
     }
 
-    private void onGameEnd(){
-        String playerName = getIntent().getStringExtra(PlayerActivity.EXTRA_PLAYER_NAME);
-        int finalScore = gameLogic.getScore();
+    /**
+     * Called by GameLogic when the game finishes.
+     * This is a callback method not shown in the UML but necessary for communication.
+     */
+    public void onGameEnd() {
+        // Check if the activity is finishing or destroyed to avoid unnecessary operations
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
 
-        // Save to leaderboard
-        Leaderboard.addScore(this, new Player(playerName, finalScore));
+        // Retrieve player info from the Intent
+        String playerName = getIntent().getStringExtra("player_name");
+        int avatarResId = getIntent().getIntExtra("player_avatar_res_id", -1); // Use -1 as invalid ID
+        int finalScore = gameLogic.getCurrentScore();
 
-        // Go to leaderboard screen
-        Intent intent = new Intent(GameActivity.this, LeaderboardActivity.class);
+        // Handle the avatar Drawable safely
+        Drawable avatarDrawable;
+        if (avatarResId != -1) {
+            avatarDrawable = ContextCompat.getDrawable(this, avatarResId);
+        } else {
+            // Use a default avatar if none was provided
+            avatarDrawable = ContextCompat.getDrawable(this, R.drawable.img_grey_mole); // Ensure this default exists
+        }
+
+        // Create the Player object
+        Player player = new Player(playerName, avatarDrawable, finalScore);
+
+        // Navigate to the leaderboard screen
+        Intent intent = new Intent(GameActivity.this, PlayerActivity.class);
+        // Pass the final score to PlayerActivity
+        intent.putExtra("final_score", gameLogic.getCurrentScore());
         startActivity(intent);
         finish();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        // Ensure the game logic cleans up to prevent memory leaks
+        if (gameLogic != null) {
+            gameLogic.stopGame();
+        }
     }
 }

@@ -1,78 +1,42 @@
 package com.example.whackamolegame;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
 
 public class Leaderboard {
-    private static final String PREFS_NAME = "leaderboard_prefs";
-    private static final String KEY_SCORES = "scores";
 
-    private static final List<Player> players = new ArrayList<>();
+    // Fields from UML
+    private static Leaderboard leaderboardinstance;
+    private ArrayList<Player> leaderboard;
+    private static final int MAX_LEADERBOARD_SIZE = 10; // Assuming this value
 
-    public static void addScore (Context context, Player player){
-        players.add(player);
-
-        //sort highest score first
-        Collections.sort(players, Comparator.comparingInt(Player::getScore).reversed());
-
-        saveScores(context);
+    // Private constructor from UML
+    private Leaderboard() {
+        leaderboard = new ArrayList<>();
     }
 
-    public static List<Player> getScores(Context context){
-        if (players.isEmpty()){
-            loadScores(context);
+    // getInstance method FROM UML - NO PARAMETERS
+    public static Leaderboard getInstance() {
+        if (leaderboardinstance == null) {
+            leaderboardinstance = new Leaderboard();
         }
-        return players;
+        return leaderboardinstance;
     }
 
-    // save to SharedPreferences as JSON
-    private static void saveScores(Context context){
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = prefs.edit();
-
-        JSONArray jsonArray = new JSONArray();
-        try {
-            for (Player p : players){
-                JSONObject obj = new JSONObject();
-                obj.put("name", p.getName());
-                obj.put("score", p.getScore());
-                jsonArray.put(obj);
-            }
-        } catch (JSONException e){
-            e.printStackTrace();
+    public void updateLeaderboard(Player newPlayer) {
+        leaderboard.add(newPlayer);
+        // Sort descending by score
+        Collections.sort(leaderboard, (p1, p2) -> Integer.compare(p2.getPlayerScore(), p1.getPlayerScore()));
+        // Trim to max size
+        if (leaderboard.size() > MAX_LEADERBOARD_SIZE) {
+            leaderboard = new ArrayList<>(leaderboard.subList(0, MAX_LEADERBOARD_SIZE));
         }
-
-        editor.putString(KEY_SCORES, jsonArray.toString());
-        editor.apply();
+        // saveScores(); // REMOVED - Cannot persist Drawables easily
     }
 
-    //load from SharedPreferences
-    private static void loadScores(Context context){
-        players.clear();
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        String json = prefs.getString(KEY_SCORES, null);
-
-        if (json != null){
-            try {
-                JSONArray jsonArray = new JSONArray(json);
-                for (int i = 0; i < jsonArray.length(); i++){
-                    JSONObject obj = jsonArray.getJSONObject(i);
-                    String name = obj.getString("name");
-                    int score = obj.getInt("score");
-                    players.add(new Player(name, score));
-                }
-            } catch (JSONException e){
-                e.printStackTrace();
-            }
-        }
+    public ArrayList<Player> getLeaderboard() {
+        return leaderboard;
     }
+
+    // REMOVED saveScores() and loadScores()
 }

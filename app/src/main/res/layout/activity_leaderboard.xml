@@ -1,36 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     android:padding="16dp">
 
     <ImageView
-        android:id="@+id/leaderboardImageBanner"
+        android:id="@+id/imgBanner"
         android:layout_width="match_parent"
-        android:layout_height="150dp"
-        android:scaleType="centerInside"
-        android:src="@drawable/img_wakamole_text" />
+        android:layout_height="100dp"
+        android:src="@drawable/img_wackamole_banner"
+        android:contentDescription="@string/banner" />
 
     <TextView
-        android:id="@+id/leaderboardTitle"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textAppearance="@style/TextAppearance.AppCompat.Headline"
-        android:layout_marginBottom="20dp"
-        android:gravity="center"
         android:text="Leaderboard"
-        android:textColor="#E91E63"
         android:textSize="24sp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
         android:textStyle="bold" />
 
     <ListView
-        android:id="@+id/leaderboard_listview"
+        android:id="@+id/listViewLeaderboard"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@android:color/darker_gray"
+        android:dividerHeight="1dp"
+        android:background="@android:color/white"/>
 </LinearLayout>

@@ -1,42 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="24dp"
-    tools:context=".PlayerActivity">
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <ImageView
+        android:id="@+id/imgBanner"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:src="@drawable/img_wackamole_banner"
+        android:contentDescription="@string/banner" />
 
     <TextView
-        android:id="@+id/tvEnterName"
-        android:layout_width="0dp"
+        android:id="@+id/txtFinalScore"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Enter your name"
-        android:textSize="18sp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:text="Your Score: 0"
+        android:textSize="20sp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp" />
 
     <EditText
-        android:id="@+id/etPlayerName"
-        android:layout_width="0dp"
+        android:id="@+id/edtPlayerName"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Play"
-        app:layout_constraintTop_toBottomOf="@+id/tvEnterName"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp"/>
+        android:hint="Enter your name"
+        android:inputType="textPersonName"
+        android:layout_marginTop="16dp" />
+
+    <RadioGroup
+        android:id="@+id/radioGroupAvatars"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp">
+
+        <RadioButton
+            android:id="@+id/radioGrey"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="@drawable/img_grey_mole"
+            android:button="@null"
+            android:contentDescription="Grey Avatar" />
+
+        <RadioButton
+            android:id="@+id/radioBlue"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="16dp"
+            android:background="@drawable/img_blue_mole"
+            android:button="@null"
+            android:contentDescription="Blue Avatar" />
+
+        <RadioButton
+            android:id="@+id/radioOrange"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="@drawable/img_orange_mole"
+            android:button="@null"
+            android:contentDescription="Orange Avatar" />
+
+        <RadioButton
+            android:id="@+id/radioGreen"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="16dp"
+            android:background="@drawable/img_green_mole"
+            android:button="@null"
+            android:contentDescription="Green Avatar" />
+
+        <RadioButton
+            android:id="@+id/radioPurple"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="16dp"
+            android:background="@drawable/img_purple_mole"
+            android:button="@null"
+            android:contentDescription="Purple Avatar" />
+
+        <RadioButton
+            android:id="@+id/radioPink"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="16dp"
+            android:background="@drawable/img_pink_mole"
+            android:button="@null"
+            android:contentDescription="Pink Avatar" />
+
+    </RadioGroup>
 
     <Button
-        android:id="@+id/btnPlay"
-        android:layout_width="0dp"
+        android:id="@+id/btnSubmitScore"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Play"
-        app:layout_constraintTop_toBottomOf="@+id/etPlayerName"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="20dp"/>
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:text="Submit Score"
+        android:layout_marginTop="24dp"
+        android:textAllCaps="false" />
+</LinearLayout>
