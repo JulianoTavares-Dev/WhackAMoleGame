@@ -36,16 +36,13 @@ public class PlayerActivity extends AppCompatActivity {
 
         // GET THE SCORE FROM THE INTENT FROM GAMEACTIVITY
         Intent intent = getIntent();
-        if (intent != null && intent.hasExtra("final_score")) {
-            finalScore = intent.getIntExtra("final_score", 0);
+        if (intent != null && intent.hasExtra(EXTRA_FINAL_SCORE)) {
+            finalScore = intent.getIntExtra(EXTRA_FINAL_SCORE, 0);
             tv_playerScore.setText("Final Score: " + finalScore);
         }
 
-        // Display the actual final score
-        tv_playerScore.setText("Score: " + finalScore);
-
-        // Set up the submit button listener
-        findViewById(R.id.btnSubmitScore).setOnClickListener(this::onClickSubmit);
+        // The button now uses android:onClick in XML, so we don't need setOnClickListener
+        // findViewById(R.id.btnSubmitScore).setOnClickListener(this::onClickSubmit);
     }
 
     public void onClickSubmit(View view) {
@@ -58,6 +55,13 @@ public class PlayerActivity extends AppCompatActivity {
 
         int selectedId = rg_avatar.getCheckedRadioButtonId();
         int selectedAvatarId = getAvatarResourceFromRadioButtonId(selectedId);
+
+        // Check if an avatar was selected
+        if (selectedAvatarId == -1) {
+            Toast.makeText(this, "Please select an avatar color", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         Drawable playerAvatar = ContextCompat.getDrawable(this, selectedAvatarId);
 
         // 1. CREATE THE PLAYER OBJECT with the score received from GameActivity
@@ -74,8 +78,8 @@ public class PlayerActivity extends AppCompatActivity {
     }
 
     private int getAvatarResourceFromRadioButtonId(int radioButtonId) {
-        // Use the parameter 'radioButtonId', not rg_avatar.getCheckedRadioButtonId()
-        if (radioButtonId == R.id.radioGrey) { // Replace with your actual RadioButton IDs
+        // Map the new RadioButton IDs to their corresponding drawable resources
+        if (radioButtonId == R.id.radioGrey) {
             return R.drawable.img_grey_mole;
         } else if (radioButtonId == R.id.radioBlue) {
             return R.drawable.img_blue_mole;
@@ -88,7 +92,7 @@ public class PlayerActivity extends AppCompatActivity {
         } else if (radioButtonId == R.id.radioPink) {
             return R.drawable.img_pink_mole;
         }
-        // Default avatar if mapping fails
-        return R.drawable.img_grey_mole;
+        // Return -1 if no avatar is selected (mapping fails)
+        return -1;
     }
 }
