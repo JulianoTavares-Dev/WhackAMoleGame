@@ -5,7 +5,7 @@
     android:orientation="vertical"
     android:background="@android:color/white">
 
-    <!-- Banner Image: weight = 1 -->
+    <!-- Banner Image -->
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -14,7 +14,7 @@
         android:src="@drawable/img_wakamole_text"
         android:contentDescription="@string/banner" />
 
-    <!-- Leaderboard Title: weight = 1 -->
+    <!-- Leaderboard Title -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -22,9 +22,9 @@
         android:gravity="center"
         android:textColor="@color/purple"
         android:textAppearance="@style/TextAppearance.AppCompat.Headline"
-        android:text="Leaderboard" />
+        android:text="@string/leaderboard_title" />
 
-    <!-- Leaderboard Entries Container: weight = 9, margin = 20dp -->
+    <!-- Leaderboard Entries Container -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -39,12 +39,15 @@
             android:layout_marginTop="10dp"
             android:orientation="horizontal">
 
+            <!-- Mole Avatar Colored Img -->
             <ImageView
                 android:id="@+id/iv_leaderboard_avatar1"
+                android:contentDescription="@string/leaderboard_avatar"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1" />
 
+            <!-- Player Name -->
             <TextView
                 android:id="@+id/tv_leaderboard_name1"
                 android:layout_width="0dp"
@@ -53,6 +56,7 @@
                 android:textAppearance="@style/TextAppearance.AppCompat.Medium"
                 android:padding="0dp" />
 
+            <!-- Player Score -->
             <TextView
                 android:id="@+id/tv_leaderboard_score1"
                 android:layout_width="0dp"
@@ -71,6 +75,7 @@
 
             <ImageView
                 android:id="@+id/iv_leaderboard_avatar2"
+                android:contentDescription="@string/leaderboard_avatar"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1" />
@@ -101,6 +106,7 @@
 
             <ImageView
                 android:id="@+id/iv_leaderboard_avatar3"
+                android:contentDescription="@string/leaderboard_avatar"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1" />
@@ -131,6 +137,7 @@
 
             <ImageView
                 android:id="@+id/iv_leaderboard_avatar4"
+                android:contentDescription="@string/leaderboard_avatar"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1" />
@@ -161,6 +168,7 @@
 
             <ImageView
                 android:id="@+id/iv_leaderboard_avatar5"
+                android:contentDescription="@string/leaderboard_avatar"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1" />

@@ -6,8 +6,16 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 
+
+/**
+ * LeaderboardActivity - Displays the top scores from the game
+ */
 public class LeaderboardActivity extends AppCompatActivity {
 
+    /**
+     * Called when activity is first created
+     * Sets up leaderboard UI and populates with player data
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -21,7 +29,13 @@ public class LeaderboardActivity extends AppCompatActivity {
         updateLeaderboardEntries(players);
     }
 
+    /**
+     * Populates leaderboard UI with player data
+     * Handles up to 5 entries and hides unused slots
+     * @param players list of player objects to display
+     */
     private void updateLeaderboardEntries(ArrayList<Player> players) {
+
         // Arrays to hold all the view references
         ImageView[] avatarViews = {
                 findViewById(R.id.iv_leaderboard_avatar1),

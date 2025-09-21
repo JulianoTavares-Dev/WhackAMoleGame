@@ -12,20 +12,34 @@ import androidx.core.content.ContextCompat;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+
+/**
+ * GameActivity - Main game screen where the Whack-A-Mole game is played
+ * Handles UI setup, game initialisation, and navigation to leaderboard screen
+ */
 public class GameActivity extends AppCompatActivity {
 
+    // Game Logic controller
     private GameLogic gameLogic;
-    private ImageView[] moles = new ImageView[9];
-    private TextView scoreTextView, timerTextView; // Renamed for clarity (optional)
 
+    //Array for 9 mole imageViews
+    private ImageView[] moles = new ImageView[9];
+
+    //TextViews for displaying game info
+    private TextView scoreTextView, timerTextView;
+
+    /**
+     * Called when the activity is created
+     * Sets up the game UI and initialises game logic
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_game);
 
-        // !!! CRITICAL FIX: Corrected the findViewById IDs !!!
-        scoreTextView = findViewById(R.id.txtScore); // Finds the SCORE display
-        timerTextView = findViewById(R.id.txtTimer); // Finds the TIMER display
+        // Initialise score and timer TextViews from layout
+        scoreTextView = findViewById(R.id.txtScore);
+        timerTextView = findViewById(R.id.txtTimer);
 
         // Connect the 9 ImageViews
         moles[0] = findViewById(R.id.imgMole0);
@@ -40,24 +54,25 @@ public class GameActivity extends AppCompatActivity {
 
         ArrayList<ImageView> moleViewsList = new ArrayList<>(Arrays.asList(moles));
 
-        // Initialize GameLogic with the correct TextViews
+        // Initialise GameLogic with the correct TextViews
         gameLogic = new GameLogic(this, moleViewsList, scoreTextView, timerTextView);
 
-        // Set Click Listeners for each ImageView
+        // Set Click Listeners for each mole ImageView
         for (int i = 0; i < moles.length; i++) {
             final int index = i;
             moles[i].setOnClickListener(v -> gameLogic.onMoleWhacked(index));
         }
 
-        // Start the game
+        // Start game
         gameLogic.startGame();
     }
 
     /**
-     * Called by GameLogic when the game finishes.
-     * This is a callback method not shown in the UML but necessary for communication.
+     * Called by GameLogic when the game finishes
+     * This is a callback method
      */
     public void onGameEnd() {
+
         // Check if the activity is finishing or destroyed to avoid unnecessary operations
         if (isFinishing() || isDestroyed()) {
             return;
@@ -73,8 +88,8 @@ public class GameActivity extends AppCompatActivity {
         if (avatarResId != -1) {
             avatarDrawable = ContextCompat.getDrawable(this, avatarResId);
         } else {
-            // Use a default avatar if none was provided
-            avatarDrawable = ContextCompat.getDrawable(this, R.drawable.img_grey_mole); // Ensure this default exists
+            // Use a default avatar if none was provided (grey mole img)
+            avatarDrawable = ContextCompat.getDrawable(this, R.drawable.img_grey_mole);
         }
 
         // Create the Player object
@@ -82,16 +97,22 @@ public class GameActivity extends AppCompatActivity {
 
         // Navigate to the leaderboard screen
         Intent intent = new Intent(GameActivity.this, PlayerActivity.class);
+
         // Pass the final score to PlayerActivity
         intent.putExtra("final_score", gameLogic.getCurrentScore());
         startActivity(intent);
         finish();
     }
 
+    /**
+     * Called when activity is destroyed
+     * Ensures proper cleanup of game resources to prevent memory issues
+     */
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        // Ensure the game logic cleans up to prevent memory leaks
+
+        // Ensure the game logic cleans up everything
         if (gameLogic != null) {
             gameLogic.stopGame();
         }

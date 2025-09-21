@@ -7,23 +7,30 @@
     <string name="mole_hole">Mole hole</string>
 
     <!-- GameActivity -->
-    <string name="time_label">Time: %1$d</string>
-    <string name="score_label">Score: %1$d</string>
+    <string name="time_label">Time: 30</string>
+    <string name="score_label">Score: 0</string>
 
     <!-- MainActivity -->
     <string name="play_game">Play Game</string>
     <string name="leaderboard">Leaderboard</string>
 
     <!-- PlayerActivity -->
-    <string name="your_score">Your Score: %1$d</string>
-    <string name="enter_name">Enter your name</string>
-    <string name="submit_score">Submit Score</string>
-    <string name="red_avatar">Red Avatar</string>
-    <string name="green_avatar">Green Avatar</string>
-    <string name="blue_avatar">Blue Avatar</string>
+    <string name="player_score_default">Score: 0</string>
+    <string name="enter_name_hint">Enter name</string>
+    <string name="avatar_selection_label">Avatar Colour</string>
+    <string name="submit_button">Submit</string>
+
+    <!-- Avatar color options -->
+    <string name="avatar_grey">Grey</string>
+    <string name="avatar_blue">Blue</string>
+    <string name="avatar_orange">Orange</string>
+    <string name="avatar_green">Green</string>
+    <string name="avatar_purple">Purple</string>
+    <string name="avatar_pink">Pink</string>
 
     <!-- LeaderboardActivity -->
     <string name="leaderboard_title">Leaderboard</string>
+    <string name="leaderboard_avatar">Leaderboard Avatar</string>
 
     <!-- Row Score -->
     <string name="player_avatar">Player Avatar</string>

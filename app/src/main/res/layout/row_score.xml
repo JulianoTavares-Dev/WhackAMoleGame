@@ -5,20 +5,22 @@
     android:orientation="horizontal"
     android:padding="12dp">
 
+    <!-- Displays the player's avatar img in the leaderboard row -->
     <ImageView
         android:id="@+id/playerAvatar"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:src="@drawable/img_grey_mole"
-        android:contentDescription="Player Avatar" />
+        android:contentDescription="@string/player_avatar" />
 
+    <!-- Displays player name and score with certain formatting -->
     <TextView
         android:id="@+id/playerInfo"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:paddingStart="12dp"
-        android:text="Player Name - 100"
+        android:text="@string/player_info_format"
         android:textAppearance="@style/TextAppearance.AppCompat.Medium"
         android:textColor="@android:color/black"
         android:ellipsize="end"

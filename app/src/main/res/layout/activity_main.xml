@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:background="@android:color/white">
 
-    <!-- Banner Image: weight = 8 -->
+    <!-- Banner Image -->
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -15,7 +15,7 @@
         android:src="@drawable/img_wackamole_banner"
         android:contentDescription="@string/banner" />
 
-    <!-- First Button Container: weight = 2, margin = 20dp -->
+    <!-- First Button Container -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -28,14 +28,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textAppearance="@style/TextAppearance.AppCompat.Large"
-            android:text="Play Game"
+            android:text="@string/play_game"
             android:onClick="onClickPlay"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Second Button Container: weight = 2, margin = 20dp -->
+    <!-- Second Button Container -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -48,8 +48,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textAppearance="@style/TextAppearance.AppCompat.Large"
-            android:text="Leaderboard"
-            android:onClick="onClickLeaderboard"
+            android:text="@string/leaderboard"
+            android:onClick="onCLickLeaderboard"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 

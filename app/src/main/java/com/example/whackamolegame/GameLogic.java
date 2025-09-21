@@ -10,39 +10,52 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * GameLogic - Core game engine
+ * Handles game time, mole appearing, score and game state
+ */
 public class GameLogic {
 
-    // Fields
+    // CONSTANTS
     private static final long MOLE_DISPLAY_TIME = 1000L;
     private static final long GAME_DURATION = 30000L;
 
+    // Game State fields
     private int currentScore;
     private int timeRemaining;
     private int currentMoleIndex;
+
+    // Game components
     private Handler moleHandler;
     private Runnable moleRunnable;
     private CountDownTimer gameTimer;
     private Random random;
     private ArrayList<Mole> moles;
+
+    // UI References
     private final TextView scoreText, timerText;
     private boolean isGameRunning;
     private Context context;
 
     /**
-     * Constructor: takes context, a list of ImageView (the UML signature), scoreText and timerText.
-     * Internally converts the ImageViews into Mole objects (UML: moles: ArrayList<Mole>)
+     * Constructor: takes context, a list of ImageView, scoreText and timerText
+     * Internally converts the ImageViews into Mole objects
      */
     public GameLogic(Context context, ArrayList<ImageView> moleViews, TextView scoreTextView, TextView timerTextView) {
         this.context = context;
-        this.scoreText = scoreTextView; // Consider renaming the field to scoreTextView
-        this.timerText = timerTextView; // Consider renaming the field to timerTextView
+        this.scoreText = scoreTextView;
+        this.timerText = timerTextView;
+
+        //Initialise game state
         this.currentScore = 0;
         this.timeRemaining = (int) (GAME_DURATION / 1000L);
         this.currentMoleIndex = -1;
+
         this.random = new Random();
         this.isGameRunning = false;
         this.moleHandler = new Handler(Looper.getMainLooper());
 
+        // Creates Mole objects from ImageViews
         this.moles = new ArrayList<>();
         for (int i = 0; i < moleViews.size(); i++) {
             ImageView iv = moleViews.get(i);
@@ -50,24 +63,28 @@ public class GameLogic {
             this.moles.add(mole);
         }
 
-        updateScoreText(); // Keep this UI update
+        // Initialise UI Displays
+        updateScoreText();
         if (timerText != null) {
             timerText.setText("Time: " + timeRemaining + "s");
         }
     }
 
+    /**
+     * Starts the game
+     * Initialises timers and begins mole appearance loop
+     */
     public void startGame() {
         currentScore = 0;
         isGameRunning = true;
         updateScoreText();
 
-        // Setup game timer
+        // Setup game timer for overall game duration
         gameTimer = new CountDownTimer(GAME_DURATION, 1000) {
             @Override
             public void onTick(long millisUntilFinished) {
                 timeRemaining = (int) (millisUntilFinished / 1000L);
                 timerText.setText("Time: " + timeRemaining + "s");
-                // NOTE: do NOT spawn moles here; the moleHandler controls mole loop
             }
 
             @Override
@@ -78,13 +95,12 @@ public class GameLogic {
 
                 // Notify GameActivity that game ended
                 if (context instanceof GameActivity) {
-                    // CountDownTimer callbacks are on the main thread, but be defensive
                     ((GameActivity) context).onGameEnd();
                 }
             }
         };
 
-        // Setup mole runnable
+        // Setup mole appearance runnable
         moleRunnable = new Runnable() {
             @Override
             public void run() {
@@ -99,25 +115,38 @@ public class GameLogic {
         startMoleLoop();
     }
 
+    /**
+     * Starts game timer
+     */
     public void startTimer() {
         if (gameTimer != null) {
             gameTimer.start();
         }
     }
 
+    /**
+     * Starts mole appearance loop
+     */
     private void startMoleLoop() {
         if (moleHandler != null && moleRunnable != null) {
-            // start immediately (or after a small delay)
+            // start immediately
             moleHandler.post(moleRunnable);
         }
     }
 
+    /**
+     * Stops mole appearance loop
+     */
     private void stopMoleLoop() {
         if (moleHandler != null && moleRunnable != null) {
             moleHandler.removeCallbacks(moleRunnable);
         }
     }
 
+    /**
+     * Makes a mole visible at the specified index
+     * @param index The index of the mole to show
+     */
     private void showMole(int index) {
         if (index >= 0 && index < moles.size()) {
             moles.get(index).setVisible(true);
@@ -125,6 +154,9 @@ public class GameLogic {
         }
     }
 
+    /**
+     * Hides currently visible mole
+     */
     private void hideMole() {
         if (currentMoleIndex >= 0 && currentMoleIndex < moles.size()) {
             moles.get(currentMoleIndex).setVisible(false);
@@ -132,19 +164,25 @@ public class GameLogic {
         }
     }
 
+    /**
+     * Updates score display
+     */
     private void updateScoreText() {
         if (scoreText != null) {
             scoreText.setText("Score: " + currentScore);
         }
     }
 
+    /**
+     * Spawns a new mole at a random location
+     */
     private void spawnMole() {
         if (!isGameRunning || moles.isEmpty()) return;
 
         // hide old one first
         hideMole();
 
-        // pick a new random index different from the previous
+        // pick a new random index
         int newIndex;
         if (moles.size() == 1) {
             newIndex = 0;
@@ -158,8 +196,8 @@ public class GameLogic {
     }
 
     /**
-     * Called by GameActivity when user taps an ImageView/
-     * The UI layer sends the index of the tapped hole.
+     * Called by GameActivity when user taps an ImageView
+     * The UI layer sends the index of the tapped hole
      */
     public void onMoleWhacked(int moleIndex) {
         if (!isGameRunning) return;
@@ -175,10 +213,16 @@ public class GameLogic {
         }
     }
 
+    /**
+     * @return The current player score
+     */
     public int getCurrentScore() {
         return currentScore;
     }
 
+    /**
+     * Stops game and cleans up resources
+     */
     public void stopGame() {
         if (gameTimer != null) {
             gameTimer.cancel();

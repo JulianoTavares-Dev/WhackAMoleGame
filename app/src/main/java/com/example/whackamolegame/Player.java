@@ -2,20 +2,30 @@ package com.example.whackamolegame;
 
 import android.graphics.drawable.Drawable;
 
+/**
+ * Player class
+ * Takes care of player actions like name, avatar, score
+ */
 public class Player {
-    // Fields from UML
+
+    // Fields
     private String playerName;
     private Drawable playerAvatar;
     private int playerScore;
 
-    // Constructor from UML
+    /**
+     * Constructor
+     * @param name Player Name
+     * @param avatar Player avatar (mole)
+     * @param score Player score
+     */
     public Player(String name, Drawable avatar, int score) {
         this.playerName = name;
         this.playerAvatar = avatar;
         this.playerScore = score;
     }
 
-    // Getters from UML
+    // Getter methods for name, avatar and score
     public String getPlayerName() {
         return playerName;
     }
